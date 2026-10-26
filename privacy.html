@@ -17,7 +17,7 @@
 <body>
 <main>
   <h1>Privacy policy</h1>
-  <p class="muted">Trial &amp; Code publisher · last updated 21 October 2026</p>
+  <p class="muted">Trial &amp; Code publisher · last updated 26 October 2026</p>
 
   <h2>Who this applies to</h2>
   <p>"Trial &amp; Code publisher" is a desktop tool run only by the owner of the Trial &amp; Code YouTube
@@ -25,17 +25,61 @@
   server.</p>
 
   <h2>What data the tool accesses</h2>
-  <p>With the channel owner's permission (Google OAuth), the tool uses the YouTube Data API to:</p>
+  <p>With the channel owner's permission (Google OAuth), the tool uses YouTube API Services only for the
+  owner's own Trial &amp; Code channel. It does two things.</p>
+  <p><strong>Upload (write).</strong> Through the YouTube Data API it:</p>
   <ul>
-    <li>read the basic details of the owner's own channel (name, handle) to confirm the right channel is used;</li>
-    <li>upload the owner's own videos, thumbnails and caption files, and set their titles, descriptions,
-        tags and translations.</li>
+    <li>reads the basic details of the owner's own channel (name, handle, id) to confirm the right channel is used;</li>
+    <li>uploads the owner's own videos, thumbnails and caption files, sets their titles, descriptions, tags
+        and translations (localizations), and adds them to the channel's own playlists.</li>
   </ul>
-  <p>It does not read viewers' data, comments, analytics, subscribers, or any other account.</p>
+  <p><strong>Read (to decide what to make next).</strong> It reads:</p>
+  <ul>
+    <li>the owner's own channel analytics through the YouTube Analytics API (views, watch time, retention,
+        likes, shares, subscribers gained and lost, traffic sources, search terms, countries), and thumbnail
+        impressions and click-through rate through the YouTube Reporting API;</li>
+    <li>comments posted on the owner's own videos (YouTube Data API), to count them and read viewers'
+        questions;</li>
+    <li>public YouTube search results and public video statistics (views, likes, comment counts) for a short
+        list of topics, to see how much comparable videos are watched (topic research).</li>
+  </ul>
+  <p>It does not access any other channel's private data, viewers' accounts, subscriber lists, or any
+  other Google service.</p>
+
+  <h2>Permissions (OAuth scopes)</h2>
+  <ul>
+    <li><code>youtube.upload</code>: upload videos to the owner's channel;</li>
+    <li><code>youtube.force-ssl</code>: manage the owner's own videos, captions, thumbnails and playlists, and
+        read comments and public search results;</li>
+    <li><code>yt-analytics.readonly</code>: view (never change) the owner's own channel analytics and
+        Reporting API reports.</li>
+  </ul>
 
   <h2>Storage and sharing</h2>
-  <p>The OAuth token is stored only on the owner's computer, outside any code repository. No data is sent to
-  any server other than Google's, and nothing is sold, shared or used for advertising.</p>
+  <p>The OAuth token (outside any code repository) and all raw data fetched from YouTube are stored only on
+  the owner's own computer. The only thing that leaves it is a numbers-only summary of the owner's own
+  channel (counts and statistics; no comment text, no commenter names and no other channels' titles), backed
+  up in the owner's private code repository. Nothing is sent to anyone else, and nothing is sold, shared or
+  used for advertising.</p>
+
+  <h2>How long data is kept</h2>
+  <ul>
+    <li><strong>Text data</strong> (comment text, commenter names, other channels' video titles and channel
+        names from search results) is deleted automatically 30 days after it was fetched. The tool removes it
+        every time it runs, before doing anything else.</li>
+    <li><strong>Statistics</strong> (views, watch time, retention, impressions and similar numbers, and
+        figures the tool computes from them) are kept for at most 36 months and then deleted automatically.</li>
+    <li>Numbers the tool computes itself (sums, averages, ratios) are labelled as computed by Trial &amp; Code,
+        not from YouTube.</li>
+  </ul>
+
+  <h2>Deleting the data</h2>
+  <p>To delete the data on the computer, the owner deletes the <code>analytics/snapshots</code> folder, the
+  files <code>analytics/videos.csv</code> and <code>analytics/report.md</code>, and the local OAuth token file
+  (<code>youtube_token.json</code>), and revokes access as described below. The numbers-only copies of
+  <code>videos.csv</code> and <code>report.md</code> also remain in the history of the owner's private backup
+  repository; to remove those, the owner deletes that repository or rewrites its history. Questions or
+  deletion requests: see Contact.</p>
 
   <h2>Google and YouTube terms</h2>
   <p>The tool uses YouTube API Services. By using it you agree to the
@@ -53,7 +97,7 @@
 
   <h2>Contact</h2>
   <p>Questions: use the contact details on the
-  <a href="https://www.youtube.com/@trialandcode/about">Trial &amp; Code channel page</a>.</p>
+  <a href="https://www.youtube.com/@trial-code/about">Trial &amp; Code channel page</a>.</p>
 
   <p class="muted"><a href="index.html">← Trial &amp; Code</a></p>
 </main>
